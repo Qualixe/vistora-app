@@ -1,0 +1,28 @@
+{% comment %}
+  Vistora – Smart Visitor Modal System
+  App Embed Block — injected into <body> on every storefront page.
+
+  HOW IT WORKS:
+  1. `vistora.js` is served by Shopify CDN (dev: CLI tunnel, prod: after deploy).
+  2. `data-shop` tells the script the store domain.
+  3. Config is fetched via Shopify App Proxy at /apps/vistora — no URL config needed.
+     Shopify automatically routes /apps/vistora → your backend at runtime.
+
+  MERCHANT SETUP: Just toggle this block ON in Theme Customizer. That's it.
+{% endcomment %}
+
+<div
+  id="vistora-root"
+  data-shop="{{ shop.permanent_domain | escape }}"
+  aria-hidden="true"
+  style="display:none"
+></div>
+<script src="{{ 'vistora.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Vistora Modal",
+  "target": "body",
+  "settings": []
+}
+{% endschema %}
