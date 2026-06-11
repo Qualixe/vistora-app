@@ -6,7 +6,7 @@ import {
   shopifyApp,
 } from "@shopify/shopify-app-react-router/server";
 
-export const PLAN_PRO = "Vistora Pro";
+export const PLAN_PRO = "Vistora Premium";
 import { PrismaSessionStorage } from "@shopify/shopify-app-session-storage-prisma";
 import prisma from "./db.server";
 
@@ -24,9 +24,13 @@ const shopify = shopifyApp({
   },
   billing: {
     [PLAN_PRO]: {
-      amount: 9.99,
-      currencyCode: "USD",
-      interval: BillingInterval.Every30Days,
+      lineItems: [
+        {
+          amount: 2.99,
+          currencyCode: "USD",
+          interval: BillingInterval.Every30Days,
+        },
+      ],
     },
   },
   ...(process.env.SHOP_CUSTOM_DOMAIN

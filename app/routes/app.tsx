@@ -21,7 +21,7 @@ export default function App() {
         <s-link href="/app/design">Design</s-link>
         <s-link href="/app/rules">Rules</s-link>
         <s-link href="/app/billing">
-          {isPro ? "⚡ Pro" : "⬆ Upgrade"}
+          {isPro ? "⚡ Premium" : "⬆ Upgrade"}
         </s-link>
       </s-app-nav>
       <Outlet />

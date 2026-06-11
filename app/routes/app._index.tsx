@@ -165,6 +165,24 @@ export default function Index() {
 
   return (
     <s-page heading="Vistora Dashboard">
+      {/* ── Upgrade banner (free users only) ── */}
+      {!isPro && !isDev && (
+        <s-section heading="">
+          <div style={{ display: "flex", alignItems: "center", gap: "16px", padding: "16px 20px", background: "linear-gradient(135deg,#7c3aed,#4f46e5)", borderRadius: "12px", color: "#fff" }}>
+            <span style={{ fontSize: "28px", flexShrink: 0 }}>💎</span>
+            <div style={{ flex: 1 }}>
+              <p style={{ margin: 0, fontSize: "14px", fontWeight: 800 }}>You're on the Free plan</p>
+              <p style={{ margin: "3px 0 0", fontSize: "12px", opacity: 0.85, lineHeight: 1.5 }}>
+                Unlock full design control, smart targeting, exit intent, and more — just $2.99/month.
+              </p>
+            </div>
+            <Link to="/app/billing" style={{ flexShrink: 0, padding: "9px 18px", background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.4)", color: "#fff", borderRadius: "8px", fontSize: "13px", fontWeight: 700, textDecoration: "none", whiteSpace: "nowrap" }}>
+              Upgrade Now →
+            </Link>
+          </div>
+        </s-section>
+      )}
+
       {/* ── Status (aside) ──────────────────── */}
       <s-section slot="aside" heading="Modal Status">
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
@@ -249,7 +267,7 @@ export default function Index() {
             Active plan
           </p>
           <p style={{ margin: "6px 0 0", fontSize: "26px", fontWeight: 900, letterSpacing: "-0.02em" }}>
-            {isDev ? "Developer" : isPro ? "Pro" : "Free"}
+            {isDev ? "Developer" : isPro ? "Premium" : "Free"}
           </p>
           {!isPro && !isDev && (
             <Link
@@ -272,7 +290,7 @@ export default function Index() {
           )}
           {(isPro || isDev) && (
             <p style={{ margin: "6px 0 0", fontSize: "11px", opacity: 0.7 }}>
-              {isDev ? "Full access · No billing" : "All features unlocked"}
+              {isDev ? "Full access · No billing" : "All Premium features unlocked"}
             </p>
           )}
         </div>
@@ -310,8 +328,8 @@ export default function Index() {
             to="/app/billing"
             gradient={isPro ? "linear-gradient(135deg,#7c3aed,#4f46e5)" : "linear-gradient(135deg,#374151,#1f2937)"}
             icon={isPro ? "⚡" : "💎"}
-            title={isPro ? (isDev ? "Developer Plan" : "Pro Plan") : "Upgrade to Pro"}
-            description={isPro ? "All features unlocked · $9.99/mo" : "Unlock exit intent, scroll triggers, custom CSS · $9.99/mo"}
+            title={isPro ? (isDev ? "Developer Plan" : "Premium Plan") : "Upgrade to Premium"}
+            description={isPro ? "All features unlocked · $2.99/mo" : "Full design, targeting, exit intent, custom CSS · $2.99/mo"}
           />
         </div>
       </s-section>

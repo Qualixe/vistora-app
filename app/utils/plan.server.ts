@@ -1,6 +1,10 @@
 import { authenticate, PLAN_PRO } from "../shopify.server";
 
-export const DEVELOPER_SHOP = process.env.DEVELOPER_SHOP || "";
+export const PLAN_PREMIUM = PLAN_PRO;
+
+const rawDev = process.env.DEVELOPER_SHOP || "";
+// Normalize: strip https://, http://, trailing slashes
+export const DEVELOPER_SHOP = rawDev.replace(/^https?:\/\//i, "").replace(/\/+$/, "");
 
 export function isDeveloper(shop: string) {
   return !!DEVELOPER_SHOP && shop === DEVELOPER_SHOP;
